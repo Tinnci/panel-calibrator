@@ -248,7 +248,7 @@ private fun StatusScreen(profile: PanelProfile, log: String, onScan: () -> Unit)
                 }
             }
         }
-        LogPreview(log)
+        LogPreview(log.previewLines())
     }
 }
 
@@ -378,24 +378,32 @@ private fun CommandButton(
 @Composable
 private fun LogScreen(log: String) {
     Box(Modifier.fillMaxSize().padding(16.dp)) {
-        LogPreview(log, Modifier.fillMaxSize())
+        LogPreview(log, Modifier.fillMaxSize(), scrollable = true)
     }
 }
 
 @Composable
-private fun LogPreview(log: String, modifier: Modifier = Modifier) {
+private fun LogPreview(log: String, modifier: Modifier = Modifier, scrollable: Boolean = false) {
     ElevatedCard(modifier = modifier) {
         Column(Modifier.padding(16.dp)) {
             Text("输出", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(10.dp))
             HorizontalDivider()
             Spacer(Modifier.height(10.dp))
+            val textModifier = if (scrollable) {
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+            } else {
+                Modifier.fillMaxWidth()
+            }
             SelectionContainer {
                 Text(
                     text = log,
                     style = MaterialTheme.typography.bodySmall,
                     fontFamily = FontFamily.Monospace,
-                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    modifier = textModifier,
                 )
             }
         }
@@ -458,4 +466,13 @@ private fun parseModel(output: String): String? {
     val lines = output.lineSequence().map { it.trim() }.toList()
     val index = lines.indexOf("[model]")
     return lines.getOrNull(index + 1)?.takeIf { it.isNotBlank() }
+}
+
+private fun String.previewLines(maxLines: Int = 24): String {
+    val lines = lineSequence().take(maxLines + 1).toList()
+    return if (lines.size <= maxLines) {
+        this
+    } else {
+        lines.take(maxLines).joinToString("\n") + "\n..."
+    }
 }
