@@ -1,6 +1,6 @@
 [versions]
-agp = "9.2.1"
-kotlin = "2.4.0"
+agp = "9.5.3"
+kotlin = "2.5.0"
 compose = "1.10.0"
 composeMaterialIcons = "1.7.8"
 material3 = "1.4.0"
