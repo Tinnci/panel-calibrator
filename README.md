@@ -104,4 +104,4 @@ The workflow in `.github/workflows/build.yml` runs unit tests and builds the deb
 
 ## License
 
-MIT. See `LICENSE`.
+MIT + No Capture License (MITNC-1.1). See [LICENSE](LICENSE).
